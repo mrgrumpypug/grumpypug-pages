@@ -1,0 +1,30 @@
+# grumpypug.dev
+
+> Engineering projects, technical notes, build logs, and research.
+
+## Projects
+
+- [Architecture & orchestration](https://grumpypug.dev/projects/architecture.md): Deterministic guardrails and evaluator–actor harnesses for local LLMs.
+- [BrickGenius](https://grumpypug.dev/projects/brickgenius.md): Reconstruct an editable 3D brick assembly from images and check its connections.
+- [Genie 3D](https://grumpypug.dev/projects/genie-3d.md): A local desktop pipeline for 2D and text-to-3D mesh generation and watertight SDF sculpting.
+- [Overlay Lab](https://grumpypug.dev/projects/overlay-lab.md): Annotate a 3D viewport and follow a visual tutor through highlighted targets.
+
+## Wiki
+
+- [Architecture & orchestration](https://grumpypug.dev/wiki/architecture.md): Deterministic guardrails and evaluator–actor harnesses for local language models.
+- [Sampling a torus knot](https://grumpypug.dev/wiki/geometry/mesh-study.md): Build the homepage wireframe from a closed curve and a ring of vertices at each sample.
+- [Measuring a local memory budget](https://grumpypug.dev/wiki/hardware/local-memory.md): Compare peak memory at model load, inference and mesh export.
+- [A mesh handoff on disk](https://grumpypug.dev/wiki/pipelines/mesh-handoff.md): Keep the coordinate convention and processing history beside an exported mesh.
+
+## Log
+
+- [Keep the rejected placement](https://grumpypug.dev/log/inspect-the-rejection.md): A failed brick placement can explain more about the verifier than another successful render.
+- [Keep the intermediate mesh](https://grumpypug.dev/log/local-first-feedback.md): Why a recoverable intermediate file belongs in a local geometry workflow.
+- [The missing ring at the seam](https://grumpypug.dev/log/the-open-seam.md): A worked failure case for a surface that looks closed from one camera angle.
+- [A target that survives a resize](https://grumpypug.dev/log/viewport-targets.md): Store the target in viewport coordinates and project it into the current frame at draw time.
+
+## Research
+
+- [Constraint-guided brick assembly from a single view](https://grumpypug.dev/research/brick-assembly.md): A design sketch separates image-based placement proposals from deterministic connection tests. It outlines a candidate trace for explaining collisions and recovering the last accepted assembly.
+- [A replayable local mesh pipeline](https://grumpypug.dev/research/local-mesh-pipeline.md): A proposed artifact format records mesh units, coordinate transforms and cleanup passes. The draft sketches a replay test for comparing two exports on a consumer workstation.
+- [An NTK mobile bridge for interrupted sessions](https://grumpypug.dev/research/mobile-bridge.md): A proof-of-concept design queues small work requests on a phone and hands them to a local desktop worker. It describes a reconnect test for duplicate requests and stale acknowledgements.

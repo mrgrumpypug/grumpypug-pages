@@ -1,0 +1,221 @@
+# Keep the rejected placement
+
+A failed brick placement can explain more about the verifier than another successful render.
+
+## A small disagreement
+
+A recognizer can propose a plausible brick that collides with its neighbour. Discarding the proposal leaves a gap in the build and removes the evidence needed to understand it. Keep the candidate beside the last accepted assembly.
+
+## Make the failure inspectable
+
+Record the two colliding part identifiers and their transforms. An operator can then inspect that pair in isolation, correct a coordinate error, or challenge the constraint with a repeatable example.
+
+---
+
+# Keep the intermediate mesh
+
+Why a recoverable intermediate file belongs in a local geometry workflow.
+
+## The expensive part of a small edit
+
+Suppose a reference image produces a promising shape with one ragged edge. The next question is small: can I clean up that edge without losing the rest? If the only available action is to run the entire pipeline again, a local workstation spends its time repeating decisions the operator has already accepted.
+
+An intermediate mesh changes the unit of work. Save the generated object before cleanup. Now a bad edit costs one cleanup pass, and the original remains available for comparison.
+
+## Make the handoff legible
+
+A file alone carries too little context. Was its up axis changed? Did the importer convert millimeters to meters? Did the surface extraction stage weld nearby vertices? Store those choices beside the artifact. A short record of the coordinate convention and transformation is often enough to explain a result that looks wrong in the next tool.
+
+There is a practical test for this boundary. Close the generator and open the saved mesh in a separate viewer. If inspection depends on a process that has already exited, the handoff still contains hidden state.
+
+## Let a check answer one question
+
+A closed boundary test answers whether the mesh has open edges. It says little about whether the object resembles the reference or whether a particular wall is thick enough to print. Give each check a name that states what it measures. Keep its failure attached to the version of the mesh that produced it.
+
+This arrangement gives a small machine something valuable: the ability to stop. The operator can inspect a failure today, resume tomorrow and preserve the parts of the result that already work.
+
+---
+
+# The missing ring at the seam
+
+A worked failure case for a surface that looks closed from one camera angle.
+
+## Failure case
+
+Consider a tube built by joining successive rings of vertices around a closed path. If the indexing loop stops at the last ring, one strip of faces disappears. A front view can hide that opening completely.
+
+## Reproduce the check
+
+Count the faces incident on each undirected edge. A boundary edge has a single adjacent face. In this example the boundary edges trace two rings, which points directly to the missing strip.
+
+## Repair
+
+Connect the last ring to the first with the same winding used for adjacent rings. Repeat the boundary count and check face orientation across the join.
+
+---
+
+# A target that survives a resize
+
+Store the target in viewport coordinates and project it into the current frame at draw time.
+
+## Two coordinate systems
+
+A tutorial target belongs to the scene, while a mouse event reports a point on the page. Store the target as a fraction of the viewport width and height. When the panel moves, the same fractions still describe the intended region.
+
+## Test the corners
+
+Place a target near each corner of the mock viewport. Resize the window and collapse the instructions. A target that follows the card instead of the viewport reveals which element supplied the wrong bounds.
+
+---
+
+# Architecture & orchestration
+
+Deterministic guardrails and evaluator–actor harnesses for local language models.
+
+## A checkable proposal
+
+Give the actor a small job with an observable result. In a geometry pipeline that might mean proposing a brick placement. The proposal should name the part, orientation and position. A separate verifier can now test a specific claim about the assembly.
+
+## The verifier boundary
+
+First check the shape of the data. A placement needs a known part identifier and valid coordinates. Then check the domain constraints. A syntactically valid placement can still overlap another brick or float above its connectors. Return the failed constraint with the candidate that triggered it.
+
+## A bounded retry
+
+Pass that failure back to the actor alongside the last accepted state. Let the actor revise one placement, then run the same checks again. Set a retry budget. When it runs out, keep the last valid assembly and leave the disputed placement for inspection.
+
+## A replayable record
+
+Record the input artifact, candidate, verifier version and decision. Replaying a failure against a newer verifier answers a narrow engineering question: did the rule change, or did the proposal change? That record gives a local experiment a useful life beyond the model session that produced it.
+
+---
+
+# Sampling a torus knot
+
+Build the homepage wireframe from a closed curve and a ring of vertices at each sample.
+
+## Trace the centerline
+
+The drawing on the homepage follows a (2, 3) torus knot. The centerline winds twice around the torus axis while circling its tube three times. Sampling the parameter at 72 equally spaced angles produces a closed chain.
+
+## Give the curve a surface
+
+At each sample, estimate the tangent from the neighboring points. Construct two perpendicular directions in the plane normal to that tangent. Place twelve equally spaced vertices on a small circle in that plane.
+
+## Close the seams
+
+Connect neighboring rings with quadrilaterals. The final vertex in each ring connects back to its first vertex, and the final ring connects back to the first ring. These wraparound connections make the two seams explicit.
+
+## Draw without a renderer
+
+Project the vertices into two dimensions, sort faces by depth and draw their edges over a solid face fill. This small drawing uses an orthographic view and painter ordering. The static SVG is generated during the site build. Its 864 faces need no client-side graphics runtime.
+
+---
+
+# Measuring a local memory budget
+
+Compare peak memory at model load, inference and mesh export.
+
+## Pick a repeatable scene
+
+Use the same reference image, output resolution and model revision for each pass. Record the free system and graphics memory before loading the model.
+
+## Separate the peaks
+
+Sample memory while loading weights, generating geometry and extracting the final surface. Note which intermediate buffers survive a stage boundary. A peak that appears during export calls for a different change than a peak during inference.
+
+---
+
+# A mesh handoff on disk
+
+Keep the coordinate convention and processing history beside an exported mesh.
+
+## Record the frame
+
+Save the unit, up axis and handedness alongside the mesh. A millimetre part imported as metres can still look plausible when the viewer fits it to the window. Include one dimension with a known physical length so scale can be checked independently.
+
+## Resume at the boundary
+
+Keep the input and output of each destructive cleanup pass in separate files. Open the output in a fresh viewer and measure the reference dimension before handing it to the next stage.
+
+---
+
+# Architecture & orchestration
+
+Deterministic guardrails and evaluator–actor harnesses for local LLMs.
+
+---
+
+# BrickGenius
+
+Reconstruct an editable 3D brick assembly from images and check its connections.
+
+## From pixels to placement
+
+A 2D image rarely determines one unique brick assembly. Two parts may share a silhouette, and the connection that holds the structure together may be completely hidden. BrickGenius explores how to retain those alternatives until there is enough evidence to choose.
+
+## A structural test
+
+The recognition stage proposes a part, orientation and position. A deterministic check compares its connectors with the existing assembly and tests for collisions. A rejected placement can move back into the candidate set with a concrete reason attached.
+
+## Editable output
+
+An inventory database constrains which parts can be used. The viewport lets a builder inspect the proposed assembly one placement at a time. The intended result is an editable construction with an explainable order of assembly.
+
+---
+
+# Genie 3D
+
+A local desktop pipeline for 2D and text-to-3D mesh generation and watertight SDF sculpting.
+
+## From reference to mesh
+
+Genie 3D starts with a reference image or a text description. The pipeline isolates the subject, generates a mesh and opens the result in a viewport for inspection. Keeping the intermediate mesh available lets the operator distinguish a poor silhouette from a surface defect.
+
+## Why a distance field?
+
+A signed distance field represents a surface as the zero boundary of a scalar field. Sculpting in this representation makes unions and cuts explicit. The design calls for extracting a closed surface after editing and checking the resulting mesh for open boundaries. Watertight sculpting is a development goal.
+
+## Desktop boundary
+
+The React interface runs inside a Tauri shell. Rust handles the desktop boundary and Python owns the generation pipeline. A useful handoff between those processes is a mesh on disk, a coordinate convention and a record of the settings that produced it.
+
+Model setup can require a network connection. Local execution is the design target once the necessary models are present.
+
+---
+
+# Overlay Lab
+
+Annotate a 3D viewport and follow a visual tutor through highlighted targets.
+
+Mark a feature in the simulated Blender viewport, ask a question and follow the highlighted targets. This browser prototype uses three bundled tutorials and deterministic mock grounding.
+
+---
+
+# Constraint-guided brick assembly from a single view
+
+A design sketch separates image-based placement proposals from deterministic connection tests. It outlines a candidate trace for explaining collisions and recovering the last accepted assembly.
+
+## Proposed check
+
+Compare two candidate placements with the same silhouette. Store the connector pair, relative orientation and result of the collision check for each candidate so a reviewer can replay the decision.
+
+---
+
+# A replayable local mesh pipeline
+
+A proposed artifact format records mesh units, coordinate transforms and cleanup passes. The draft sketches a replay test for comparing two exports on a consumer workstation.
+
+## Proposed check
+
+Export the generated mesh, its transform and its unit convention as a single revision. Reopen the revision in a fresh process and measure a reference edge before running the next cleanup pass.
+
+---
+
+# An NTK mobile bridge for interrupted sessions
+
+A proof-of-concept design queues small work requests on a phone and hands them to a local desktop worker. It describes a reconnect test for duplicate requests and stale acknowledgements.
+
+## Proposed check
+
+Assign a stable identifier before sending a request. Disconnect after delivery and before the acknowledgement. Reconnect and verify that the desktop worker returns the original job state when the phone resends the identifier.

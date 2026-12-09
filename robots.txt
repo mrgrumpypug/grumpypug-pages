@@ -1,0 +1,10 @@
+# Search engines need to read the HTML to see its noindex directive.
+User-agent: Googlebot
+User-agent: Bingbot
+Disallow: /
+Allow: /$
+Allow: /*/$
+Allow: /*.html$
+
+User-agent: *
+Disallow: /
