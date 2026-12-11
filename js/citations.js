@@ -5,10 +5,10 @@ for (const button of document.querySelectorAll("[data-copy-citation]")) {
     const feedback = button.parentElement.querySelector("[role=status]");
     try {
       await navigator.clipboard.writeText(source.textContent);
-      button.textContent = "Copied";
-      feedback.textContent = "Citation copied.";
+      button.textContent = button.dataset.copied;
+      feedback.textContent = button.dataset.copied;
       clearTimeout(timer);
-      timer = setTimeout(() => {button.textContent = "Copy BibTeX"; feedback.textContent = "";}, 1800);
+      timer = setTimeout(() => {button.textContent = button.dataset.copyLabel; feedback.textContent = "";}, 1800);
     } catch {
       const details = source.closest("details");
       details.open = true;
@@ -17,7 +17,7 @@ for (const button of document.querySelectorAll("[data-copy-citation]")) {
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      feedback.textContent = "Citation selected. Use your device’s copy command.";
+      feedback.textContent = button.dataset.copySelected;
     }
   });
   button.hidden = false;

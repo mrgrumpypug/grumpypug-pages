@@ -4,7 +4,7 @@ function updateLabel() {
     document.documentElement.dataset.theme === "light" ? "dark" : "light";
   for (const toggle of toggles) {
     toggle.setAttribute("aria-checked", String(next === "light"));
-    toggle.title = "Switch to " + next + " theme";
+    toggle.title = next === "dark" ? toggle.dataset.themeDark : toggle.dataset.themeLight;
   }
 }
 function switchTheme() {
