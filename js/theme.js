@@ -82,6 +82,7 @@ document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   for (const menu of disclosures) {
     if (!menu.open) continue;
+    if (menu.classList.contains("language-picker") && menu.contains(event.target)) event.preventDefault();
     closeDisclosure(menu);
     menu.querySelector("summary").focus();
   }
