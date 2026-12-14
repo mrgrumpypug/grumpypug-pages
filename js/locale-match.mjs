@@ -1,5 +1,5 @@
 // Locale matching is local, deterministic, and does not create identifiers.
-export const locales = ['en', 'cs', 'zh-Hans', 'zh-Hant'];
+export const locales = ['en', 'cs', 'fr', 'de', 'zh-Hans', 'zh-Hant'];
 export function explicitLanguage(value) {
   return typeof value === 'string'
     ? locales.find(code => code.toLowerCase() === value.toLowerCase())
@@ -11,6 +11,7 @@ export function matchLanguage(tags) {
     try {
       const locale = new Intl.Locale(tag);
       if (locale.language === 'en') return 'en';
+      if (['fr','de'].includes(locale.language)) return locale.language;
       if (locale.language === 'cs') return 'cs';
       if (['zh', 'cmn'].includes(locale.language)) {
         if (locale.script === 'Hant') return 'zh-Hant';
