@@ -8,6 +8,7 @@
 - [BrickGenius](https://grumpypug.dev/projects/brickgenius.md): Reconstruct an editable 3D brick assembly from images and check its connections.
 - [Genie 3D](https://grumpypug.dev/projects/genie-3d.md): A local desktop pipeline for 2D and text-to-3D mesh generation and watertight SDF sculpting.
 - [Overlay Lab](https://grumpypug.dev/projects/overlay-lab.md): Annotate a 3D viewport and follow a visual tutor through highlighted targets.
+- [Pinpoint](https://grumpypug.dev/projects/pinpoint.md): Pin notes to web elements, Windows controls and 3D surfaces, then share the exact target with a coding agent.
 
 ## Wiki
 
